@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import Logo from './Logo';
 import SearchBox from './SearchBox';
 import GameThumb from './GameThumb';
-import { ClockIcon, DiceIcon, MenuIcon, SettingsIcon, XIcon } from './Icons';
-import { useHistory } from '../lib/storage';
-import { getGame, randomGame } from '../data/games';
+import { ClockIcon, MenuIcon, MoonIcon, SunIcon } from './Icons';
+import { useHistory, useTheme } from '../lib/storage';
+import { getGame } from '../data/games';
 
 function RecentMenu() {
   const [open, setOpen] = useState(false);
@@ -30,7 +30,12 @@ function RecentMenu() {
           {games.length ? (
             <ul className="mini-list">
               {games.map((g) => (
-                <li key={g.id}><Link to={`/game/${g.id}`}><span className="suggest-thumb"><GameThumb game={g} /></span><span className="suggest-text"><strong>{g.title}</strong><small>{g.category}</small></span></Link></li>
+                <li key={g.id}>
+                  <Link to={`/game/${g.id}`}>
+                    <span className="suggest-thumb"><GameThumb game={g} /></span>
+                    <span className="suggest-text"><strong>{g.title}</strong><small>{g.category}</small></span>
+                  </Link>
+                </li>
               ))}
             </ul>
           ) : <p className="muted small pad">Games you play will show up here.</p>}
@@ -40,18 +45,28 @@ function RecentMenu() {
   );
 }
 
-export default function Navbar() {
-  const [menu, setMenu] = useState(false);
+function ThemeToggle() {
+  const [theme, setTheme] = useTheme();
+  const prefersDark = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  const dark = theme === 'dark' || (theme === 'system' && prefersDark);
+  return (
+    <button
+      className="icon-btn"
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={dark ? 'Light theme' : 'Dark theme'}
+      onClick={() => setTheme(dark ? 'light' : 'dark')}
+    >
+      {dark ? <SunIcon /> : <MoonIcon />}
+    </button>
+  );
+}
+
+export default function Navbar({ navOpen, onToggleNav }) {
   const loc = useLocation();
   const [params] = useSearchParams();
   const currentQ = loc.pathname === '/search' ? params.get('q') || '' : '';
-  useEffect(() => setMenu(false), [loc.pathname, loc.search]);
-  useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; }, [menu]);
-  const navigate = useNavigate();
-  const currentGame = loc.pathname.startsWith('/game/') ? loc.pathname.slice(6) : null;
-  const playRandom = () => navigate(`/game/${randomGame(currentGame).id}`);
 
-  // "/" jumps to the search box, like most sites
+  // "/" jumps to the search box, like most sites.
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -67,35 +82,25 @@ export default function Navbar() {
 
   return (
     <header className="nav">
-      <div className="nav-inner container">
+      <div className="nav-inner">
+        <button
+          className="icon-btn nav-burger"
+          aria-label={navOpen ? 'Hide menu' : 'Show menu'}
+          aria-expanded={navOpen}
+          aria-controls="sidebar"
+          onClick={onToggleNav}
+        >
+          <MenuIcon />
+        </button>
         <Logo />
-        <nav className="nav-links" aria-label="Main">
-          <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/explore">Explore</NavLink>
-          <NavLink to="/videos">Videos</NavLink>
-          <NavLink to="/library">Library</NavLink>
-        </nav>
-        <div className="nav-search"><SearchBox initial={currentQ} placeholder="Search games  ( / )" /></div>
+        <div className="nav-search">
+          <SearchBox initial={currentQ} placeholder="Search games  ( / )" />
+        </div>
         <div className="nav-actions">
-          <button className="icon-btn" aria-label="Play a random game" title="Random game" onClick={playRandom}><DiceIcon /></button>
+          <ThemeToggle />
           <RecentMenu />
-          <Link to="/settings" className="icon-btn" aria-label="Settings"><SettingsIcon /></Link>
-          <button className="icon-btn nav-burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
-            {menu ? <XIcon /> : <MenuIcon />}
-          </button>
         </div>
       </div>
-      {menu && (
-        <div className="mobile-menu">
-          <SearchBox initial={currentQ} placeholder="Search games" onSubmitted={() => setMenu(false)} />
-          <NavLink to="/" end>Home</NavLink>
-          <NavLink to="/explore">Explore</NavLink>
-          <NavLink to="/videos">Videos</NavLink>
-          <NavLink to="/library">Library</NavLink>
-          <NavLink to="/settings">Settings</NavLink>
-          <button type="button" className="mobile-random" onClick={playRandom}>Random game</button>
-        </div>
-      )}
     </header>
   );
 }

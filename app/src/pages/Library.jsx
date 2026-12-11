@@ -32,6 +32,7 @@ export default function Library() {
   const favGames = favorites.map(getGame).filter(Boolean);
   const recentGames = recent.map(getGame).filter(Boolean);
   const log = history.slice(0, 30).map((h) => ({ ...h, game: getGame(h.id) })).filter((h) => h.game);
+  const totalPlayed = fmtDuration(history.reduce((sum, h) => sum + (h.duration || 0), 0));
 
   return (
     <div className="container">
@@ -39,6 +40,12 @@ export default function Library() {
         <h1>Your library</h1>
         <p className="muted">Favorites and history are saved in this browser.</p>
       </header>
+
+      <div className="stat-row">
+        <div className="stat"><strong>{favGames.length}</strong><span>Favorites</span></div>
+        <div className="stat"><strong>{history.length}</strong><span>Games played</span></div>
+        <div className="stat"><strong>{totalPlayed || '—'}</strong><span>Time played</span></div>
+      </div>
 
       <section className="section">
         <SectionHeader title="Favorites" />

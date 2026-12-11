@@ -16,3 +16,15 @@ export const PlayIcon = (p) => <svg {...base} fill="currentColor" stroke="none" 
 export const GridIcon = I(<><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>);
 export const DiceIcon = I(<><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" strokeWidth="2.6" /></>);
 export const HomeIcon = I(<><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9v11h14V9" /></>);
+export const SparkIcon = I(<><path d="M12 3v4M12 17v4M5 12H3m18 0h-2M6.3 6.3 4.9 4.9m14.2 1.4 1.4-1.4M6.3 17.7l-1.4 1.4m14.2-1.4 1.4 1.4" /><circle cx="12" cy="12" r="3.2" /></>);
+export const FireIcon = I(<path d="M12 3s5 4 5 8.5a5 5 0 0 1-10 0C7 9 9 7 9 7s.5 2 1.5 2.5C11.5 10 12 8 12 3Z" />);
+export const SunIcon = I(<><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>);
+export const MoonIcon = I(<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />);
+export const CompassIcon = I(<><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5.2-5.2 2 2-5.2 5.2-2Z" /></>);
+export const FilmIcon = I(<><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M3 9h18M3 15h18M8 4v16m8-16v16" /></>);
+export const BookmarkIcon = I(<path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1Z" />);
+export const UsersIcon = I(<><circle cx="9" cy="8" r="3.4" /><path d="M3 20c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4" /><path d="M16.5 7.2a3 3 0 0 1 0 5.8m1.3 2.1c2 .6 3.2 2.3 3.2 4.6" /></>);
+export const StarIcon = I(<path d="m12 3.6 2.6 5.5 6 .5-4.6 4 1.4 5.9L12 16.4 6.6 19.5 8 13.6 3.4 9.6l6-.5L12 3.6Z" />);
+export const TrendIcon = I(<><path d="M3 17l5.5-5.5 3.5 3.5L21 6" /><path d="M15 6h6v6" /></>);
+export const ClockPlusIcon = I(<><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3.5 2" /></>);
+export const LayersIcon = I(<><path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z" /><path d="m3.5 12.5 8.5 4.5 8.5-4.5" /></>);

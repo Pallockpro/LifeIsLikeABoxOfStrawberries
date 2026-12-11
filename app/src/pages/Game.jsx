@@ -97,7 +97,10 @@ function usePlayer(game) {
           <GameThumb game={game} className="player-bg" />
           <div className="player-cover-inner">
             {game.playable ? (
-              <button className="btn primary lg" onClick={start}><PlayIcon width={18} height={18} /> Play {game.title}</button>
+              <>
+                <h2>{game.title}</h2>
+                <button className="btn primary lg" onClick={start}><PlayIcon width={18} height={18} /> Play now</button>
+              </>
             ) : (
               <div className="unavailable">
                 <strong>This game isn’t available yet</strong>
@@ -144,10 +147,13 @@ export default function Game() {
   if (!game) return <NotFound />;
   const fav = isFavorite(game.id);
   const related = relatedGames(game);
+  const rail = relatedGames(game, 14).slice(6);
   const stats = getStats(game.id);
 
   return (
     <div className="container game-page">
+      <div className="game-layout">
+      <div className="game-main">
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link to="/explore">Explore</Link><span>/</span>
         <Link to={`/explore?category=${game.category}`}>{game.category}</Link><span>/</span>
@@ -192,6 +198,24 @@ export default function Game() {
           <GameGrid games={related} variant="compact" />
         </section>
       )}
+      </div>
+
+      {rail.length > 0 && (
+        <aside className="game-rail" aria-label="You might also like">
+          <h2>You might also like</h2>
+          <ul className="rail-list">
+            {rail.map((g) => (
+              <li key={g.id}>
+                <Link to={`/game/${g.id}`} className="rail-item">
+                  <span className="suggest-thumb"><GameThumb game={g} /></span>
+                  <span className="suggest-text"><strong>{g.title}</strong><small>{g.category}</small></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+      </div>
 
       {reporting && <ReportDialog game={game} onClose={() => setReporting(false)} />}
     </div>

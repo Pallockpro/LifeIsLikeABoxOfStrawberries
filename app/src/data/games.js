@@ -13,9 +13,23 @@ const merged = new Map();
 for (const g of [...library, ...originals]) merged.set(g.id, g);
 
 // Only list games whose file is actually on the site
-export const games = [...merged.values()]
+const playable = [...merged.values()]
   .filter((g) => installedSet.has(g.id))
   .map((g) => ({ ...g, playable: true }));
+
+// Badge flags are derived from the catalog rather than from today's date, so the
+// "New" row never empties out if nothing is added for a while.
+const FRESH_COUNT = 36;
+const HOT_POPULARITY = 600;
+const freshIds = new Set(
+  [...playable].sort((a, b) => b.addedAt.localeCompare(a.addedAt)).slice(0, FRESH_COUNT).map((g) => g.id),
+);
+
+export const games = playable.map((g) => ({
+  ...g,
+  fresh: freshIds.has(g.id),
+  hot: g.popularity >= HOT_POPULARITY,
+}));
 
 const byId = new Map(games.map((g) => [g.id, g]));
 export const getGame = (id) => byId.get(id);
@@ -32,7 +46,7 @@ export const CATEGORIES = [
 
 export const COLLECTIONS = [
   { key: 'trending', title: 'Trending games', blurb: 'What people are playing most right now.', filter: () => true, sort: 'popular' },
-  { key: 'new', title: 'Recently added', blurb: 'The newest additions to Strawberry.', filter: () => true, sort: 'newest' },
+  { key: 'new', title: 'Recently added', blurb: 'The newest additions to blueberryg.', filter: () => true, sort: 'newest' },
   { key: 'action-adventure', title: 'Action & Adventure', blurb: 'Platformers, fighters and adventures.', filter: (g) => ['Action', 'Adventure'].includes(g.category) },
   { key: 'puzzle', title: 'Puzzle & Brain Games', blurb: 'Logic, strategy and things to figure out.', filter: (g) => ['Puzzle', 'Strategy'].includes(g.category) },
   { key: 'racing-sports', title: 'Racing & Sports', blurb: 'Driving, ball games and competition.', filter: (g) => ['Racing', 'Sports'].includes(g.category) },
