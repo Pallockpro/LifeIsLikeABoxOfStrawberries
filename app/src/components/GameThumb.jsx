@@ -1,17 +1,18 @@
 import { memo } from 'react';
 
-// Each category gets a muted, distinct palette: [background, mid, light].
+// Every category shares a cool, navy-family base so a grid of tiles reads as one
+// system; the mid/light hues stay distinct so categories are still tellable apart.
 const PALETTES = {
-  Action: ['#3B2A2F', '#C9475A', '#F2C3B8'],
-  Adventure: ['#24372E', '#5E9A6E', '#E5D9B6'],
-  Arcade: ['#2B2740', '#7A6CD6', '#F4C86A'],
-  Puzzle: ['#21344A', '#4F8FC0', '#E8EEF2'],
-  Racing: ['#3A2A1E', '#E07A3F', '#F6E3C8'],
-  Sports: ['#1F3A33', '#3FA27E', '#F3EBD3'],
-  Strategy: ['#33302A', '#B49253', '#EFE6D2'],
-  Multiplayer: ['#2D2337', '#C25C8F', '#F5D5E1'],
-  Simulation: ['#263238', '#5AA3A0', '#F0E7D8'],
-  Casual: ['#3A2830', '#E58C8A', '#FBE8D9'],
+  Action: ['#17253d', '#e8556d', '#ffd9c6'],
+  Adventure: ['#13283a', '#2fae86', '#e8f3c9'],
+  Arcade: ['#1b2140', '#7b7bf0', '#ffd27a'],
+  Puzzle: ['#122740', '#3f9ddd', '#e6f1fb'],
+  Racing: ['#1d2338', '#f0873c', '#ffe6c4'],
+  Sports: ['#122e38', '#30b2b0', '#eaf6ea'],
+  Strategy: ['#1e2436', '#c2a055', '#f3ead6'],
+  Multiplayer: ['#1d2140', '#c569c0', '#f7dcef'],
+  Simulation: ['#14222f', '#5a9ec4', '#e9eff4'],
+  Casual: ['#1a2440', '#5fc2e8', '#fde9d6'],
 };
 
 function hash(str) {
@@ -55,9 +56,16 @@ function GameThumbSVG({ game, className }) {
   const kind = h % 6;
   return (
     <svg className={`thumb ${className}`} viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label={game.title}>
+      <defs>
+        <radialGradient id={`gl-${game.id}`} cx="22%" cy="14%" r="95%">
+          <stop offset="0%" stopColor={mid} stopOpacity=".38" />
+          <stop offset="100%" stopColor={bg} stopOpacity="0" />
+        </radialGradient>
+      </defs>
       <rect width="320" height="180" fill={bg} />
+      <rect width="320" height="180" fill={`url(#gl-${game.id})`} />
       <Pattern kind={kind} r={r} mid={mid} light={light} />
-      <text x="22" y="150" fill={light} fontFamily="Plus Jakarta Sans, system-ui, sans-serif" fontWeight="800" fontSize="64" letterSpacing="-2">{initials(game.title)}</text>
+      <text x="22" y="150" fill={light} fontFamily="Plus Jakarta Sans, system-ui, sans-serif" fontWeight="800" fontSize="62" letterSpacing="-2.5" opacity=".95">{initials(game.title)}</text>
     </svg>
   );
 }

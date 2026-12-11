@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import GameCard from './GameCard';
 import { ChevronLeft, ChevronRight } from './Icons';
+import { BerryMark } from './Logo';
 
 export function SectionHeader({ title, subtitle, to, linkLabel = 'View all' }) {
   return (
@@ -81,7 +82,7 @@ export function GameGrid({ games, variant = 'default' }) {
 export function EmptyState({ title, children, action }) {
   return (
     <div className="empty">
-      <svg width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" strokeWidth="1.4" d="M16 29.5c-6.2-2.6-11-8.6-10.6-15C5.7 10.4 9.2 8.6 12.4 9.3c1.4.3 2.5.8 3.6.8s2.2-.5 3.6-.8c3.2-.7 6.7 1.1 7 5.2.4 6.4-4.4 12.4-10.6 15Z" /><path fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" d="M16 11.2 10.6 8.4l3.1-.6-1.6-2.9L16 7l3.9-2.1-1.6 2.9 3.1.6Z" /></svg>
+      <BerryMark size={52} />
       <h3>{title}</h3>
       {children && <p className="muted">{children}</p>}
       {action}
