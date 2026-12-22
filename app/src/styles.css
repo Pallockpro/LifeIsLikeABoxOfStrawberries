@@ -453,6 +453,10 @@ p { margin: 0; }
   .game-about { grid-template-columns: 1fr; gap: 18px; }
   .player { max-height: none; }
 }
+/* Games made for a phone held upright get a tall player instead of 16:9. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .player.portrait:not(:fullscreen) { aspect-ratio: auto; height: clamp(400px, calc(100vh - var(--nav-h) - 110px), 680px); height: clamp(400px, calc(100dvh - var(--nav-h) - 110px), 680px); }
+}
 @media (max-width: 600px) {
   .container { padding: 0 16px; }
   .row { grid-auto-columns: 62%; }

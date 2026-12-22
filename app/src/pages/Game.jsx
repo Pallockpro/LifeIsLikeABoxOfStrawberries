@@ -91,7 +91,7 @@ function usePlayer(game) {
   const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}${game.src}`;
 
   return { frameWrap, started, restart, fullscreen, view: (
-    <div className="player" ref={frameWrap}>
+    <div className={game.portrait ? 'player portrait' : 'player'} ref={frameWrap}>
       {!started ? (
         <div className="player-cover">
           <GameThumb game={game} className="player-bg" />
