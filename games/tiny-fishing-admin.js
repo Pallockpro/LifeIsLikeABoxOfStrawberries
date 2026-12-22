@@ -229,7 +229,7 @@
       var rarity = window._Lu(m, 'type');
       if (!RARITY[rarity]) continue; // treasure chest
       out.push({
-        map: m, rarity: rarity, price: window._Lu(m, 'price'), sprite: window._Lu(m, 'sprite_index'),
+        map: m, rarity: rarity, price: window._Lu(m, 'price'), sprite: window._Lu(m, 'sprite_index'), name: (window.TF_FISH_NAMES || {})[window._Lu(m, 'sprite_index')],
         from: window._Lu(m, 'minDepth'), to: window._Lu(m, 'maxDepth')
       });
     }
@@ -312,7 +312,13 @@
     return body;
   }
 
-  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function money(n) {
+    var units = [[1e15, 'Q'], [1e12, 'T'], [1e9, 'B'], [1e6, 'M']];
+    for (var i = 0; i < units.length; i++) {
+      if (n >= units[i][0]) return '$' + Number((n / units[i][0]).toPrecision(3)) + units[i][1];
+    }
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
 
   function num(input, min, max) {
     var n = Math.floor(Number(input.value));
@@ -359,7 +365,7 @@
     var any = tile(null, [el('span', { className: 'q', text: '?' }), el('span', { text: 'Random' })], 'Random fish');
     types.forEach(function (t) {
       tile(t, [thumb(t.sprite), el('span', { className: 'r' + t.rarity, text: money(t.price) })],
-        RARITY[t.rarity] + ' fish worth ' + money(t.price) + ', normally found at ' + t.from + '\u2013' + t.to + ' m');
+        (t.name || 'Fish') + ': ' + RARITY[t.rarity].toLowerCase() + ', worth ' + money(t.price) + ', normally found at ' + t.from + (t.to > 999 ? ' m and deeper' : '\u2013' + t.to + ' m'));
     });
     pick(null, any);
 
@@ -367,7 +373,7 @@
       clear.hidden = !forced;
       if (!forced) { status.textContent = 'Not set: fish are random.'; return; }
       var r = forced.rarity || (forced.fish && forced.fish.rarity);
-      status.textContent = (forced.repeat ? 'Every catch' : 'Your next catch') + ' will be a ' + (r ? RARITY[r].toLowerCase() + ' ' : 'random ') + 'fish'
+      status.textContent = (forced.repeat ? 'Every catch' : 'Your next catch') + ' will be a ' + (r ? RARITY[r].toLowerCase() + ' ' : 'random ') + ((forced.fish && forced.fish.name) || 'fish')
         + (forced.value !== null ? ' worth ' + money(forced.value) : '') + '.';
     };
     onForced();
