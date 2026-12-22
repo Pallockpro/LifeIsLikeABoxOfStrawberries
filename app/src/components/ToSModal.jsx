@@ -1,14 +1,15 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 export default function ToSModal({ onAccept }) {
   const ref = useRef(null);
-  useEffect(() => { ref.current?.showModal(); }, []);
+  // Close before React removes it: Safari can keep the page blocked if an open modal just disappears.
+  useLayoutEffect(() => { const d = ref.current; d.showModal(); return () => d.close(); }, []);
 
   // Chrome lets a repeated Esc close a dialog even when cancel is prevented,
   // so onClose reopens it; otherwise the page would be left blank.
 
   return (
-    <dialog ref={ref} className="dialog tos-dialog" style={{ maxWidth: '540px', width: '90vw' }} onCancel={(e) => e.preventDefault()} onClose={() => ref.current?.showModal()}>
+    <dialog ref={ref} className="dialog tos-dialog" style={{ maxWidth: '540px', width: '90vw' }} onCancel={(e) => e.preventDefault()} onClose={() => { if (!ref.current?.open) ref.current?.showModal(); }}>
       <div className="dialog-head">
         <h2>Terms of Service</h2>
       </div>

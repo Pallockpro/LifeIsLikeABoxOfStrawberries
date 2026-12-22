@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import GameThumb from '../components/GameThumb';
 import { GameGrid, SectionHeader } from '../components/Sections';
@@ -6,6 +6,7 @@ import { FlagIcon, HeartIcon, MaximizeIcon, PlayIcon, RotateIcon, XIcon } from '
 import { getGame, relatedGames } from '../data/games';
 import { useFavorites, useHistory, useStored } from '../lib/storage';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
+import { fixFrameTouch } from '../lib/frameTouch';
 import NotFound from './NotFound';
 
 const FALLBACK = { id: '', title: '', src: '', category: 'Casual', tags: [] };
@@ -17,14 +18,15 @@ function ReportDialog({ game, onClose }) {
   const [note, setNote] = useState('');
   const [sent, setSent] = useState(false);
   const ref = useRef(null);
-  useEffect(() => { ref.current?.showModal(); }, []);
+  // Close before React removes it: Safari can keep the page blocked if an open modal just disappears.
+  useLayoutEffect(() => { const d = ref.current; d.showModal(); return () => d.close(); }, []);
   const submit = (e) => {
     e.preventDefault();
     setReports((r) => [...r, { id: game.id, reason, note, at: Date.now() }]);
     setSent(true);
   };
   return (
-    <dialog ref={ref} className="dialog" onClose={onClose} onCancel={onClose}>
+    <dialog ref={ref} className="dialog" onClose={() => { if (!ref.current?.open) onClose(); }}>
       <div className="dialog-head">
         <h2>Report {game.title}</h2>
         <button className="icon-btn sm" aria-label="Close" onClick={onClose}><XIcon /></button>
@@ -114,7 +116,7 @@ function usePlayer(game) {
             src={src}
             title={game.title}
             allow="fullscreen; autoplay; gamepad; clipboard-write"
-            onLoad={(e) => { setLoading(false); e.currentTarget.focus(); }}
+            onLoad={(e) => { setLoading(false); fixFrameTouch(e.currentTarget); e.currentTarget.focus(); }}
           />
         </>
       )}

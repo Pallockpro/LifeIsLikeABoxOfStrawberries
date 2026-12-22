@@ -15,8 +15,10 @@ function RecentMenu() {
   useEffect(() => setOpen(false), [loc.pathname]);
   useEffect(() => {
     const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
+    const onBlur = () => setOpen(false); // tapping into a game blurs this page
     document.addEventListener('pointerdown', close);
-    return () => document.removeEventListener('pointerdown', close);
+    window.addEventListener('blur', onBlur);
+    return () => { document.removeEventListener('pointerdown', close); window.removeEventListener('blur', onBlur); };
   }, []);
   const games = recent.map(getGame).filter(Boolean).slice(0, 6);
   return (
@@ -47,6 +49,13 @@ export default function Navbar() {
   const currentQ = loc.pathname === '/search' ? params.get('q') || '' : '';
   useEffect(() => setMenu(false), [loc.pathname, loc.search]);
   useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; }, [menu]);
+  // Rotating a tablet to landscape hides the menu; close it too, or scrolling stays locked.
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 901px)');
+    const onChange = () => { if (wide.matches) setMenu(false); };
+    wide.addEventListener('change', onChange);
+    return () => wide.removeEventListener('change', onChange);
+  }, []);
   const navigate = useNavigate();
   const currentGame = loc.pathname.startsWith('/game/') ? loc.pathname.slice(6) : null;
   const playRandom = () => navigate(`/game/${randomGame(currentGame).id}`);
@@ -86,7 +95,7 @@ export default function Navbar() {
         </div>
       </div>
       {menu && (
-        <div className="mobile-menu">
+        <div className="mobile-menu" onClick={(e) => { if (e.target.closest('a, .mobile-random')) setMenu(false); }}>
           <SearchBox initial={currentQ} placeholder="Search games" onSubmitted={() => setMenu(false)} />
           <NavLink to="/" end>Home</NavLink>
           <NavLink to="/explore">Explore</NavLink>

@@ -24,6 +24,7 @@
     '.bar{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;background:#242220;border-bottom:1px solid #3c3834;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}',
     '.bar b{flex:1;font-size:14px}',
     '.dragging,.dragging .bar{cursor:grabbing}',
+    '.win{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}',
     '.x{width:30px;height:30px;border:0;border-radius:7px;background:transparent;color:#cfc8bf;font-size:16px;line-height:1;cursor:pointer}',
     '.x:hover{background:#3c3834;color:#fff}',
     '.body{padding:12px;overflow:auto;display:grid;gap:14px}',

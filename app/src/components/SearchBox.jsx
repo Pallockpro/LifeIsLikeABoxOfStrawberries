@@ -19,8 +19,10 @@ export default function SearchBox({ initial = '', size = 'md', placeholder = 'Se
 
   useEffect(() => {
     const close = (e) => { if (!wrap.current?.contains(e.target)) setOpen(false); };
+    const onBlur = () => setOpen(false); // tapping into a game blurs this page
     document.addEventListener('pointerdown', close);
-    return () => document.removeEventListener('pointerdown', close);
+    window.addEventListener('blur', onBlur);
+    return () => { document.removeEventListener('pointerdown', close); window.removeEventListener('blur', onBlur); };
   }, []);
 
   const go = (path) => { setOpen(false); setActive(-1); input.current?.blur(); nav(path); onSubmitted?.(); };

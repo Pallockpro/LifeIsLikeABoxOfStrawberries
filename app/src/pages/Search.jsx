@@ -4,9 +4,10 @@ import SearchBox from '../components/SearchBox';
 import { EmptyState, GameGrid, SectionHeader } from '../components/Sections';
 import { CATEGORIES, games, searchGames, sortGames } from '../data/games';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
+import { PagedGrid } from './Explore';
 
 export default function Search() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const q = params.get('q') || '';
   const cat = params.get('category') || '';
   const all = useMemo(() => searchGames(q), [q]);
@@ -41,7 +42,7 @@ export default function Search() {
       ) : results.length ? (
         <>
           <p className="muted result-count">{results.length} {results.length === 1 ? 'game' : 'games'} found</p>
-          <GameGrid games={results} />
+          <PagedGrid list={results} params={params} setParams={setParams} />
         </>
       ) : (
         <>
